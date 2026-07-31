@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nossa Lojinha — Bolsas em Couro, Coleção Cores da Estação</title>
+<meta name="description" content="Bolsas femininas em couro legítimo, curadoria exclusiva em cinco tons de verde. Design atemporal, produção artesanal.">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ivory:   '#FAF8F3',
+          surface: '#FFFFFF',
+          ink:     '#1B1F1C',
+          inksoft: '#5B6259',
+          sage:    '#E6EAE2',
+          brass:   '#B08D57',
+          forest: {
+            50:  '#EEF4EF',
+            100: '#D9E6DC',
+            300: '#8FB79C',
+            500: '#3F7A5A',
+            700: '#1F5A3E',
+            800: '#164A32',
+            900: '#0C3624',
+          },
+        },
+        fontFamily: {
+          display: ['Fraunces', 'serif'],
+          sans: ['Inter', 'sans-serif'],
+        },
+      },
+    },
+  }
+</script>
+
+<style>
+  :root{
+    --thread: linear-gradient(90deg,#BFDDC7 0%,#8FAE7A 25%,#1F5A3E 50%,#3E6B4A 75%,#0C3624 100%);
+  }
+  .no-scrollbar::-webkit-scrollbar{ display:none; }
+  .no-scrollbar{ -ms-overflow-style:none; scrollbar-width:none; }
+
+  .glass-header{
+    background: rgba(250,248,243,0.86);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  .thread-line{
+    height:2px;
+    background: var(--thread);
+    border-radius:2px;
+  }
+  .thread-dot{
+    box-shadow: 0 0 0 4px #FAF8F3, 0 2px 6px rgba(12,54,36,0.25);
+  }
+  .thread-dot.is-active{
+    transform: scale(1.35);
+  }
+
+  .card-highlight{
+    animation: pulseRing 1.1s ease-out 1;
+  }
+  @keyframes pulseRing{
+    0%{ box-shadow: 0 0 0 0 rgba(31,90,62,0.35); }
+    70%{ box-shadow: 0 0 0 14px rgba(31,90,62,0); }
+    100%{ box-shadow: 0 0 0 0 rgba(31,90,62,0); }
+  }
+
+  .btn-added i{ display:none; }
+  .btn-added .label-default{ display:none; }
+  .btn-added .label-added{ display:inline-flex !important; }
+  .label-added{ display:none; }
+
+  .cart-drawer{
+    transform: translateX(100%);
+    transition: transform .45s cubic-bezier(.22,.68,.32,1);
+  }
+  .cart-drawer.open{ transform: translateX(0); }
+  .cart-overlay{
+    opacity:0; pointer-events:none;
+    transition: opacity .35s ease;
+  }
+  .cart-overlay.open{ opacity:1; pointer-events:auto; }
+
+  .focus-ring:focus-visible{
+    outline: 2px solid #1F5A3E;
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior:auto !important; }
+  }
+
+  .quote-mark{
+    font-family:'Fraunces', serif;
+    font-style: italic;
+  }
+</style>
+</head>
+
+<body class="bg-ivory text-ink font-sans antialiased selection:bg-forest-800 selection:text-white">
+
+<!-- BARRA DE UTILIDADE -->
+<div class="bg-forest-900 text-white text-center text-[11px] sm:text-xs tracking-wide py-2 px-4">
+  Frete grátis para todo o Brasil acima de R$ 500 &nbsp;·&nbsp; Trocas em até 30 dias
+</div>
+
+<!-- CABEÇALHO FIXO -->
+<header class="sticky top-0 z-50 glass-header border-b border-forest-100">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+
+    <button id="mobile-menu-btn" aria-label="Abrir menu" aria-expanded="false" class="lg:hidden p-2 -ml-2 text-ink hover:text-forest-700 transition-colors focus-ring rounded">
+      <i data-lucide="menu" class="w-6 h-6"></i>
+    </button>
+
+    <a href="#inicio" class="font-display text-xl sm:text-2xl tracking-wide text-ink font-semibold whitespace-nowrap focus-ring rounded">
+      Nossa Lojinha<span class="text-forest-700">.</span>
+    </a>
+
+    <nav class="hidden lg:flex items-center gap-9 text-[13px] tracking-wide uppercase font-medium text-inksoft" aria-label="Navegação principal">
+      <a href="#inicio" class="hover:text-forest-700 transition-colors py-1 relative text-ink after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-full after:h-[1.5px] after:bg-forest-700 focus-ring rounded">Início</a>
+      <a href="#produtos" class="hover:text-forest-700 transition-colors py-1 focus-ring rounded">Bolsas</a>
+      <a href="#novidades" class="hover:text-forest-700 transition-colors py-1 focus-ring rounded">Novidades</a>
+      <a href="#promocoes" class="hover:text-forest-700 transition-colors py-1 focus-ring rounded">Promoções</a>
+      <a href="#contato" class="hover:text-forest-700 transition-colors py-1 focus-ring rounded">Contato</a>
+    </nav>
+
+    <div class="flex items-center gap-3 sm:gap-5">
+      <div class="relative hidden sm:block w-44 lg:w-64">
+        <label for="search" class="sr-only">Buscar produtos</label>
+        <input id="search" type="text" placeholder="Buscar coleção..."
+          class="w-full bg-sage/60 text-[13px] text-ink placeholder:text-inksoft rounded-full pl-9 pr-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-forest-700 focus:bg-white transition-all border border-transparent">
+        <i data-lucide="search" class="w-4 h-4 text-inksoft absolute left-3 top-3"></i>
+      </div>
+
+      <button aria-label="Buscar" class="sm:hidden p-2 text-ink hover:text-forest-700 transition-colors focus-ring rounded">
+        <i data-lucide="search" class="w-5 h-5"></i>
+      </button>
+
+      <button id="cart-open-btn" aria-label="Abrir sacola de compras" class="relative p-2 text-ink hover:text-forest-700 transition-colors focus-ring rounded">
+        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+        <span id="cart-count" class="absolute -top-0.5 -right-0.5 bg-forest-800 text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-semibold">2</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="hidden lg:hidden bg-surface border-b border-forest-100 px-6 py-5 space-y-4">
+    <a href="#inicio" class="block text-sm uppercase tracking-wide text-ink">Início</a>
+    <a href="#produtos" class="block text-sm uppercase tracking-wide text-inksoft">Bolsas</a>
+    <a href="#novidades" class="block text-sm uppercase tracking-wide text-inksoft">Novidades</a>
+    <a href="#promocoes" class="block text-sm uppercase tracking-wide text-inksoft">Promoções</a>
+    <a href="#contato" class="block text-sm uppercase tracking-wide text-inksoft">Contato</a>
+    <div class="relative pt-2">
+      <input type="text" placeholder="Buscar coleção..." class="w-full bg-sage/60 text-sm rounded-full pl-9 pr-4 py-2.5 focus:outline-none">
+      <i data-lucide="search" class="w-4 h-4 text-inksoft absolute left-3 top-4.5"></i>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO: GALERIA + LINHA DE COR (ELEMENTO ASSINATURA) -->
+  <section id="inicio" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14">
+    <div class="flex items-end justify-between mb-5">
+      <div>
+        <span class="text-[11px] uppercase tracking-[0.2em] text-forest-700 font-semibold">Coleção Cápsula</span>
+        <h2 class="font-display text-2xl sm:text-3xl text-ink mt-1">Cores da Estação</h2>
+      </div>
+      <span class="text-xs text-inksoft hidden sm:inline">Deslize para explorar →</span>
+    </div>
+
+    <!-- Linha de cor: do verde-menta ao verde-escuro -->
+    <div class="relative mb-3 px-1 hidden sm:block" aria-hidden="true">
+      <div class="thread-line w-full"></div>
+      <div class="flex justify-between -mt-[5px]">
+        <span class="thread-dot swatch-dot w-3 h-3 rounded-full bg-[#BFDDC7] cursor-pointer transition-transform" data-target="bag-1"></span>
+        <span class="thread-dot swatch-dot w-3 h-3 rounded-full bg-[#8FAE7A] cursor-pointer transition-transform" data-target="bag-2"></span>
+        <span class="thread-dot swatch-dot w-3 h-3 rounded-full bg-[#1F5A3E] cursor-pointer transition-transform" data-target="bag-3"></span>
+        <span class="thread-dot swatch-dot w-3 h-3 rounded-full bg-[#3E6B4A] cursor-pointer transition-transform" data-target="bag-4"></span>
+        <span class="thread-dot swatch-dot w-3 h-3 rounded-full bg-[#0C3624] cursor-pointer transition-transform" data-target="bag-5"></span>
+      </div>
+    </div>
+
+    <div class="flex gap-5 sm:gap-6 overflow-x-auto no-scrollbar pb-6 pt-2">
+
+      <article id="bag-1" class="min-w-[230px] sm:min-w-[270px] bg-surface rounded-2xl p-4 shadow-sm hover:shadow-xl transition-all duration-300 border border-forest-50 group flex-shrink-0">
+        <div class="w-full h-64 sm:h-72 rounded-xl overflow-hidden bg-sage/40 mb-4 relative">
+          <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=600&q=80" alt="Bolsa em couro verde-menta, alça de mão" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+          <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-md px-2.5 py-1 rounded-full text-[10px] uppercase font-semibold text-inksoft tracking-wider">Menta</span>
+        </div>
+        <h4 class="font-display text-[15px] font-medium text-ink">Menta Refresh</h4>
+        <p class="text-xs text-inksoft mt-1">Couro legítimo, acabamento fosco</p>
+      </article>
+
+      <article id="bag-2" class="min-w-[230px] sm:min-w-[270px] bg-surface rounded-2xl p-4 shadow-sm hover:shadow-xl transition-all duration-300 border border-forest-50 group flex-shrink-0">
+        <div class="w-full h-64 sm:h-72 rounded-xl overflow-hidden bg-sage/40 mb-4 relative">
+          <img src="https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=600&q=80" alt="Bolsa tote em couro verde-oliva" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+          <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-md px-2.5 py-1 rounded-full text-[10px] uppercase font-semibold text-inksoft tracking-wider">Oliva</span>
+        </div>
+        <h4 class="font-display text-[15px] font-medium text-ink">Oliva Earth</h4>
+        <p class="text-xs text-inksoft mt-1">Design estruturado, uso diário</p>
+      </article>
+
+      <article id="bag-3" class="min-w-[230px] sm:min-w-[270px] bg-surface rounded-2xl p-4 shadow-sm hover:shadow-xl transition-all duration-300 border border-forest-50 group flex-shrink-0">
+        <div class="w-full h-64 sm:h-72 rounded-xl overflow-hidden bg-sage/40 mb-4 relative">
+          <img src="https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?auto=format&fit=crop&w=600&q=80" alt="Clutch em couro verde-esmeralda com fecho dourado" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+          <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-md px-2.5 py-1 rounded-full text-[10px] uppercase font-semibold text-forest-800 tracking-wider">Esmeralda</span>
+        </div>
+        <h4 class="font-display text-[15px] font-medium text-ink">Emerald Jewel</h4>
+        <p class="text-xs text-inksoft mt-1">Ferragem banhada a ouro 18k</p>
+      </article>
+
+      <article id="bag-4" class="min-w-[230px] sm:min-w-[270px] bg-surface rounded-2xl p-4 shadow-sm hover:shadow-xl transition-all duration-300 border border-forest-50 group flex-shrink-0">
+        <div class="w-full h-64 sm:h-72 rounded-xl overflow-hidden bg-sage/40 mb-4 relative">
+          <img src="https://images.unsplash.com/photo-1614179689702-355944cd0918?auto=format&fit=crop&w=600&q=80" alt="Bolsa transversal em couro verde-musgo" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+          <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-md px-2.5 py-1 rounded-full text-[10px] uppercase font-semibold text-inksoft tracking-wider">Musgo</span>
+        </div>
+        <h4 class="font-display text-[15px] font-medium text-ink">Moss Classic</h4>
+        <p class="text-xs text-inksoft mt-1">Textura granulada premium</p>
+      </article>
+
+      <article id="bag-5" class="min-w-[230px] sm:min-w-[270px] bg-surface rounded-2xl p-4 shadow-sm hover:shadow-xl transition-all duration-300 border border-forest-50 group flex-shrink-0">
+        <div class="w-full h-64 sm:h-72 rounded-xl overflow-hidden bg-sage/40 mb-4 relative">
+          <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=600&q=80" alt="Bolsa satchel em couro verde-escuro" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+          <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-md px-2.5 py-1 rounded-full text-[10px] uppercase font-semibold text-inksoft tracking-wider">Floresta</span>
+        </div>
+        <h4 class="font-display text-[15px] font-medium text-ink">Deep Forest</h4>
+        <p class="text-xs text-inksoft mt-1">Silhueta minimalista</p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- TÍTULO PRINCIPAL -->
+  <section class="max-w-3xl mx-auto text-center px-4 py-14 sm:py-20">
+    <h1 class="font-display text-4xl sm:text-6xl text-ink font-medium tracking-tight">
+      Nossa Lojinha
+    </h1>
+    <div class="w-10 h-[2px] bg-forest-700 mx-auto my-5"></div>
+    <p class="text-[15px] sm:text-base text-inksoft font-light tracking-wide max-w-md mx-auto italic font-display">
+      Elegância, estilo e qualidade em cada detalhe.
+    </p>
+  </section>
+
+  <!-- FAIXA DE CONFIANÇA -->
+  <section class="border-y border-forest-100 bg-surface/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+      <div class="flex flex-col items-center gap-2">
+        <i data-lucide="leaf" class="w-5 h-5 text-forest-700"></i>
+        <p class="text-xs text-inksoft">Couro legítimo<br>curtido naturalmente</p>
+      </div>
+      <div class="flex flex-col items-center gap-2">
+        <i data-lucide="hammer" class="w-5 h-5 text-forest-700"></i>
+        <p class="text-xs text-inksoft">Produção<br>artesanal</p>
+      </div>
+      <div class="flex flex-col items-center gap-2">
+        <i data-lucide="truck" class="w-5 h-5 text-forest-700"></i>
+        <p class="text-xs text-inksoft">Entrega rastreada<br>em todo o Brasil</p>
+      </div>
+      <div class="flex flex-col items-center gap-2">
+        <i data-lucide="shield-check" class="w-5 h-5 text-forest-700"></i>
+        <p class="text-xs text-inksoft">Pagamento<br>100% seguro</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GRID DE PRODUTOS -->
+  <section id="produtos" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+    <div class="text-center mb-12">
+      <span class="text-[11px] uppercase tracking-[0.2em] text-forest-700 font-semibold">Catálogo</span>
+      <h3 class="font-display text-3xl sm:text-4xl text-ink mt-2">Peças em Destaque</h3>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+      <article class="product-card bg-surface rounded-2xl p-5 border border-forest-50 shadow-sm hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 group flex flex-col justify-between">
+        <div>
+          <div class="w-full h-80 rounded-xl overflow-hidden bg-sage/40 relative mb-5">
+            <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=80" alt="Bolsa Riviera Mint em couro verde-menta" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out">
+          </div>
+          <h3 class="font-display text-xl font-medium text-ink">Bolsa Riviera Mint</h3>
+          <p class="text-[13px] text-inksoft mt-2 leading-relaxed">Couro legítimo macio, alça regulável e compartimento interno inteligente.</p>
+        </div>
+        <div class="mt-6 pt-4 border-t border-forest-50 flex items-center justify-between gap-3">
+          <div>
+            <span class="text-[10px] uppercase tracking-wider text-inksoft/70 block">Preço</span>
+            <span class="text-lg font-semibold text-ink">R$ 1.290</span>
+          </div>
+          <button class="add-to-bag bg-forest-800 hover:bg-forest-900 text-white text-xs font-medium px-5 py-3 rounded-xl transition-all duration-300 shadow-md flex items-center gap-2 focus-ring">
+            <i data-lucide="shopping-bag" class="w-3.5 h-3.5"></i>
+            <span class="label-default">Comprar Agora</span>
+            <span class="label-added items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5"></i>Adicionado</span>
+          </button>
+        </div>
+      </article>
+
+      <article class="product-card bg-surface rounded-2xl p-5 border border-forest-50 shadow-sm hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 group flex flex-col justify-between">
+        <div>
+          <div class="w-full h-80 rounded-xl overflow-hidden bg-sage/40 relative mb-5">
+            <img src="https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=800&q=80" alt="Tote Olive Urban em couro verde-oliva" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out">
+          </div>
+          <h3 class="font-display text-xl font-medium text-ink">Tote Olive Urban</h3>
+          <p class="text-[13px] text-inksoft mt-2 leading-relaxed">Espaçosa e atemporal — o tom oliva traz versatilidade refinada ao dia a dia.</p>
+        </div>
+        <div class="mt-6 pt-4 border-t border-forest-50 flex items-center justify-between gap-3">
+          <div>
+            <span class="text-[10px] uppercase tracking-wider text-inksoft/70 block">Preço</span>
+            <span class="text-lg font-semibold text-ink">R$ 1.850</span>
+          </div>
+          <button class="add-to-bag bg-forest-800 hover:bg-forest-900 text-white text-xs font-medium px-5 py-3 rounded-xl transition-all duration-300 shadow-md flex items-center gap-2 focus-ring">
+            <i data-lucide="shopping-bag" class="w-3.5 h-3.5"></i>
+            <span class="label-default">Comprar Agora</span>
+            <span class="label-added items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5"></i>Adicionado</span>
+          </button>
+        </div>
+      </article>
+
+      <article class="product-card bg-surface rounded-2xl p-5 border border-forest-50 shadow-sm hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 group flex flex-col justify-between relative">
+        <span class="absolute -top-3 left-5 bg-brass text-white text-[10px] uppercase tracking-wider font-semibold px-3 py-1 rounded-full shadow-sm">Mais vendida</span>
+        <div>
+          <div class="w-full h-80 rounded-xl overflow-hidden bg-sage/40 relative mb-5">
+            <img src="https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?auto=format&fit=crop&w=800&q=80" alt="Clutch Royal Emerald em couro verde-esmeralda" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out">
+          </div>
+          <h3 class="font-display text-xl font-medium text-ink">Clutch Royal Emerald</h3>
+          <p class="text-[13px] text-inksoft mt-2 leading-relaxed">A peça de destaque para noites especiais. Fecho banhado a ouro 18k.</p>
+        </div>
+        <div class="mt-6 pt-4 border-t border-forest-50 flex items-center justify-between gap-3">
+          <div>
+            <span class="text-[10px] uppercase tracking-wider text-inksoft/70 block">Preço</span>
+            <span class="text-lg font-semibold text-ink">R$ 2.400</span>
+          </div>
+          <button class="add-to-bag bg-forest-800 hover:bg-forest-900 text-white text-xs font-medium px-5 py-3 rounded-xl transition-all duration-300 shadow-md flex items-center gap-2 focus-ring">
+            <i data-lucide="shopping-bag" class="w-3.5 h-3.5"></i>
+            <span class="label-default">Comprar Agora</span>
+            <span class="label-added items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5"></i>Adicionado</span>
+          </button>
+        </div>
+      </article>
+
+      <article class="product-card bg-surface rounded-2xl p-5 border border-forest-50 shadow-sm hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 group flex flex-col justify-between">
+        <div>
+          <div class="w-full h-80 rounded-xl overflow-hidden bg-sage/40 relative mb-5">
+            <img src="https://images.unsplash.com/photo-1614179689702-355944cd0918?auto=format&fit=crop&w=800&q=80" alt="Shoulder Moss Luxe em couro verde-musgo" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out">
+          </div>
+          <h3 class="font-display text-xl font-medium text-ink">Shoulder Moss Luxe</h3>
+          <p class="text-[13px] text-inksoft mt-2 leading-relaxed">Textura impecável com acabamento escovado e conforto sob o ombro.</p>
+        </div>
+        <div class="mt-6 pt-4 border-t border-forest-50 flex items-center justify-between gap-3">
+          <div>
+            <span class="text-[10px] uppercase tracking-wider text-inksoft/70 block">Preço</span>
+            <span class="text-lg font-semibold text-ink">R$ 1.590</span>
+          </div>
+          <button class="add-to-bag bg-forest-800 hover:bg-forest-900 text-white text-xs font-medium px-5 py-3 rounded-xl transition-all duration-300 shadow-md flex items-center gap-2 focus-ring">
+            <i data-lucide="shopping-bag" class="w-3.5 h-3.5"></i>
+            <span class="label-default">Comprar Agora</span>
+            <span class="label-added items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5"></i>Adicionado</span>
+          </button>
+        </div>
+      </article>
+
+      <article class="product-card bg-surface rounded-2xl p-5 border border-forest-50 shadow-sm hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 group flex flex-col justify-between">
+        <div>
+          <div class="w-full h-80 rounded-xl overflow-hidden bg-sage/40 relative mb-5">
+            <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=800&q=80" alt="Satchel Deep Forest em couro verde-escuro" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out">
+          </div>
+          <h3 class="font-display text-xl font-medium text-ink">Satchel Deep Forest</h3>
+          <p class="text-[13px] text-inksoft mt-2 leading-relaxed">O verde profundo oferece uma alternativa sóbria e elegante ao preto.</p>
+        </div>
+        <div class="mt-6 pt-4 border-t border-forest-50 flex items-center justify-between gap-3">
+          <div>
+            <span class="text-[10px] uppercase tracking-wider text-inksoft/70 block">Preço</span>
+            <span class="text-lg font-semibold text-ink">R$ 2.100</span>
+          </div>
+          <button class="add-to-bag bg-forest-800 hover:bg-forest-900 text-white text-xs font-medium px-5 py-3 rounded-xl transition-all duration-300 shadow-md flex items-center gap-2 focus-ring">
+            <i data-lucide="shopping-bag" class="w-3.5 h-3.5"></i>
+            <span class="label-default">Comprar Agora</span>
+            <span class="label-added items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5"></i>Adicionado</span>
+          </button>
+        </div>
+      </article>
+
+      <article class="product-card bg-surface rounded-2xl p-5 border border-forest-50 shadow-sm hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 group flex flex-col justify-between">
+        <div>
+          <div class="w-full h-80 rounded-xl overflow-hidden bg-sage/40 relative mb-5">
+            <img src="https://images.unsplash.com/photo-1591561954557-26941169b49e?auto=format&fit=crop&w=800&q=80" alt="Mini Emerald Chain, bolsa compacta em couro" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out">
+          </div>
+          <h3 class="font-display text-xl font-medium text-ink">Mini Emerald Chain</h3>
+          <p class="text-[13px] text-inksoft mt-2 leading-relaxed">Compacta e charmosa, acompanha corrente delicada em tom dourado.</p>
+        </div>
+        <div class="mt-6 pt-4 border-t border-forest-50 flex items-center justify-between gap-3">
+          <div>
+            <span class="text-[10px] uppercase tracking-wider text-inksoft/70 block">Preço</span>
+            <span class="text-lg font-semibold text-ink">R$ 980</span>
+          </div>
+          <button class="add-to-bag bg-forest-800 hover:bg-forest-900 text-white text-xs font-medium px-5 py-3 rounded-xl transition-all duration-300 shadow-md flex items-center gap-2 focus-ring">
+            <i data-lucide="shopping-bag" class="w-3.5 h-3.5"></i>
+            <span class="label-default">Comprar Agora</span>
+            <span class="label-added items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5"></i>Adicionado</span>
+          </button>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- CITAÇÃO EDITORIAL -->
+  <section class="bg-forest-900 text-white">
+    <div class="max-w-3xl mx-auto text-center px-6 py-16 sm:py-20">
+      <span class="quote-mark text-5xl text-forest-300 leading-none">“</span>
+      <p class="font-display text-xl sm:text-2xl italic font-light leading-relaxed -mt-2">
+        Cada bolsa nasce de uma única peça de couro, escolhida à mão e curtida para durar décadas — não estações.
+      </p>
+      <p class="text-xs uppercase tracking-[0.2em] text-forest-300 mt-6">Atelier Nossa Lojinha</p>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section id="novidades" class="max-w-3xl mx-auto text-center px-4 py-16 sm:py-20">
+    <h3 class="font-display text-2xl sm:text-3xl text-ink">Receba a próxima coleção em primeira mão</h3>
+    <p class="text-sm text-inksoft mt-3">Novidades, lançamentos e acesso antecipado a edições limitadas.</p>
+    <form class="mt-7 flex flex-col sm:flex-row gap-3 max-w-md mx-auto" onsubmit="return false;">
+      <label for="newsletter-email" class="sr-only">E-mail</label>
+      <input id="newsletter-email" type="email" required placeholder="seu@email.com"
+        class="flex-1 bg-surface border border-forest-100 rounded-full px-5 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-forest-700">
+      <button type="submit" class="bg-forest-800 hover:bg-forest-900 text-white text-sm font-medium px-6 py-3 rounded-full transition-colors focus-ring">
+        Assinar
+      </button>
+    </form>
+  </section>
+
+</main>
+
+<!-- RODAPÉ -->
+<footer id="contato" class="bg-forest-900 text-forest-100 pt-16 pb-10 border-t border-forest-800">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+
+      <div class="space-y-4">
+        <a href="#" class="font-display text-2xl tracking-wide text-white font-semibold">
+          Nossa Lojinha<span class="text-forest-300">.</span>
+        </a>
+        <p class="text-xs text-forest-200/80 leading-relaxed">
+          Curadoria exclusiva de bolsas em couro, combinando design contemporâneo e produção artesanal.
+        </p>
+        <div class="flex gap-3 pt-2">
+          <a href="#" aria-label="Instagram" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-forest-700 transition-colors focus-ring">
+            <i data-lucide="instagram" class="w-4 h-4"></i>
+          </a>
+          <a href="#" aria-label="Facebook" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-forest-700 transition-colors focus-ring">
+            <i data-lucide="facebook" class="w-4 h-4"></i>
+          </a>
+          <a href="#" aria-label="Pinterest" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-forest-700 transition-colors focus-ring">
+            <i data-lucide="pin" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <h5 class="text-xs uppercase tracking-widest text-white font-semibold mb-4">Atendimento</h5>
+        <ul class="space-y-2.5 text-xs text-forest-200/80">
+          <li><a href="#" class="hover:text-white transition-colors">Informações de entrega</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Trocas e devoluções</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Rastreie seu pedido</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Guia de cuidados</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h5 class="text-xs uppercase tracking-widest text-white font-semibold mb-4">Institucional</h5>
+        <ul class="space-y-2.5 text-xs text-forest-200/80">
+          <li><a href="#" class="hover:text-white transition-colors">Política de privacidade</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Termos de serviço</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Sustentabilidade</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h5 class="text-xs uppercase tracking-widest text-white font-semibold mb-4">Formas de pagamento</h5>
+        <p class="text-xs text-forest-200/80 mb-4">Aceitamos as principais bandeiras e Pix, com confirmação imediata.</p>
+        <div class="flex flex-wrap gap-2 text-forest-100">
+          <span class="px-2.5 py-1.5 bg-white/10 rounded text-[10px] border border-white/10">Pix</span>
+          <span class="px-2.5 py-1.5 bg-white/10 rounded text-[10px] border border-white/10">Visa</span>
+          <span class="px-2.5 py-1.5 bg-white/10 rounded text-[10px] border border-white/10">Mastercard</span>
+          <span class="px-2.5 py-1.5 bg-white/10 rounded text-[10px] border border-white/10">Amex</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="pt-8 text-center text-xs text-forest-200/60">
+      <p>&copy; 2026 Nossa Lojinha. Todos os direitos reservados.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- SACOLA (DRAWER) -->
+<div id="cart-overlay" class="cart-overlay fixed inset-0 bg-black/40 z-[60]"></div>
+<aside id="cart-drawer" class="cart-drawer fixed top-0 right-0 h-full w-full sm:w-96 bg-surface z-[70] shadow-2xl flex flex-col" aria-label="Sacola de compras" aria-hidden="true">
+  <div class="flex items-center justify-between px-6 py-5 border-b border-forest-100">
+    <h4 class="font-display text-lg text-ink">Sua Sacola</h4>
+    <button id="cart-close-btn" aria-label="Fechar sacola" class="p-2 text-inksoft hover:text-ink focus-ring rounded">
+      <i data-lucide="x" class="w-5 h-5"></i>
+    </button>
+  </div>
+  <div class="flex-1 overflow-y-auto px-6 py-5 space-y-5">
+    <div class="flex gap-4">
+      <div class="w-20 h-20 rounded-lg overflow-hidden bg-sage/40 flex-shrink-0">
+        <img src="https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?auto=format&fit=crop&w=200&q=80" alt="Clutch Royal Emerald" class="w-full h-full object-cover">
+      </div>
+      <div class="flex-1">
+        <p class="text-sm font-medium text-ink">Clutch Royal Emerald</p>
+        <p class="text-xs text-inksoft mt-1">Qtd: 1</p>
+        <p class="text-sm font-semibold text-ink mt-1">R$ 2.400</p>
+      </div>
+    </div>
+    <div class="flex gap-4">
+      <div class="w-20 h-20 rounded-lg overflow-hidden bg-sage/40 flex-shrink-0">
+        <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=200&q=80" alt="Bolsa Riviera Mint" class="w-full h-full object-cover">
+      </div>
+      <div class="flex-1">
+        <p class="text-sm font-medium text-ink">Bolsa Riviera Mint</p>
+        <p class="text-xs text-inksoft mt-1">Qtd: 1</p>
+        <p class="text-sm font-semibold text-ink mt-1">R$ 1.290</p>
+      </div>
+    </div>
+  </div>
+  <div class="px-6 py-5 border-t border-forest-100 space-y-4">
+    <div class="flex justify-between text-sm">
+      <span class="text-inksoft">Subtotal</span>
+      <span class="font-semibold text-ink">R$ 3.690</span>
+    </div>
+    <button class="w-full bg-forest-800 hover:bg-forest-900 text-white text-sm font-medium py-3.5 rounded-full transition-colors focus-ring">
+      Finalizar Compra
+    </button>
+  </div>
+</aside>
+
+<script>
+  lucide.createIcons();
+
+  // Menu mobile
+  const menuBtn = document.getElementById('mobile-menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  menuBtn.addEventListener('click', () => {
+    const isOpen = !menu.classList.contains('hidden');
+    menu.classList.toggle('hidden');
+    menuBtn.setAttribute('aria-expanded', String(!isOpen));
+  });
+
+  // Sacola (drawer)
+  const cartOpenBtn = document.getElementById('cart-open-btn');
+  const cartCloseBtn = document.getElementById('cart-close-btn');
+  const cartDrawer = document.getElementById('cart-drawer');
+  const cartOverlay = document.getElementById('cart-overlay');
+
+  function openCart(){
+    cartDrawer.classList.add('open');
+    cartOverlay.classList.add('open');
+    cartDrawer.setAttribute('aria-hidden', 'false');
+  }
+  function closeCart(){
+    cartDrawer.classList.remove('open');
+    cartOverlay.classList.remove('open');
+    cartDrawer.setAttribute('aria-hidden', 'true');
+  }
+  cartOpenBtn.addEventListener('click', openCart);
+  cartCloseBtn.addEventListener('click', closeCart);
+  cartOverlay.addEventListener('click', closeCart);
+
+  // Linha de cor -> destaca produto correspondente
+  document.querySelectorAll('.swatch-dot').forEach(dot => {
+    dot.addEventListener('click', () => {
+      document.querySelectorAll('.swatch-dot').forEach(d => d.classList.remove('is-active'));
+      dot.classList.add('is-active');
+      const target = document.getElementById(dot.dataset.target);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        target.classList.remove('card-highlight');
+        void target.offsetWidth;
+        target.classList.add('card-highlight');
+      }
+    });
+  });
+
+  // Botão "Comprar Agora" -> confirmação visual + atualiza contador da sacola
+  let cartCount = 2;
+  const cartCountEl = document.getElementById('cart-count');
+  document.querySelectorAll('.add-to-bag').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (btn.classList.contains('btn-added')) return;
+      btn.classList.add('btn-added');
+      cartCount += 1;
+      cartCountEl.textContent = cartCount;
+      setTimeout(() => btn.classList.remove('btn-added'), 1800);
+    });
+  });
+</script>
+</body>
+</html>
